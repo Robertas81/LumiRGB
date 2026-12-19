@@ -1,0 +1,74 @@
+<UserControl x:Class="LumiRGB.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <Grid Margin="28,22,24,8" Background="{StaticResource WindowBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="Backend, startup and replacing GCC Dynamic Lighting"
+                       Style="{StaticResource PageSubtitle}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+
+                <!-- Backend -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="RGB backend" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding BackendStatus}" FontSize="13"
+                                   Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding DeviceSummary}" Style="{StaticResource Caption}" Margin="0,4,0,0" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                            <Button Style="{StaticResource GhostButton}" Command="{Binding ReconnectCommand}"
+                                    Content="Reconnect" />
+                        </StackPanel>
+
+                        <TextBlock Style="{StaticResource Caption}" Margin="0,12,0,0" TextWrapping="Wrap"
+                                   Text="LumiRGB drives your hardware natively: Gigabyte RTX 50-series GPUs over NVAPI and Gigabyte motherboards (IT5701) over USB HID. No external RGB software required." />
+                    </StackPanel>
+                </Border>
+
+                <!-- Startup -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Startup" Style="{StaticResource SectionTitle}" />
+                        <CheckBox Content="Start LumiRGB when I sign in to Windows"
+                                  IsChecked="{Binding LaunchAtStartup}" Margin="0,2,0,10" />
+                        <CheckBox Content="Restore my last effect when LumiRGB starts"
+                                  IsChecked="{Binding RestoreLastEffect}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Mode -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Backend mode" Style="{StaticResource SectionTitle}" />
+                        <CheckBox Content="Demo mode (simulated devices, no hardware needed)"
+                                  IsChecked="{Binding DemoMode}" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- GCC replacement guide -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Replacing GCC Dynamic Lighting" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding GccGuide}" Style="{StaticResource Caption}"
+                                   TextWrapping="Wrap" LineHeight="20" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Style="{StaticResource Caption}" Margin="0,14,0,0"
+                           Text="LumiRGB 0.1.0 — built for Windows 11, inspired by OpenRGB." />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

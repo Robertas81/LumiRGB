@@ -1,0 +1,19 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Publish output
+publish/
+
+# Visual Studio / Rider / VS Code
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+.vscode/
+
+# Legacy OpenRGB binaries — LumiRGB does not use OpenRGB
+tools/OpenRGB/
+src/LumiRGB/tools/OpenRGB/

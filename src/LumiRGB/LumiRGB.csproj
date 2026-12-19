@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\LumiRGB.ico</ApplicationIcon>
+    <AssemblyName>LumiRGB</AssemblyName>
+    <RootNamespace>LumiRGB</RootNamespace>
+    <Version>0.1.0</Version>
+    <Description>RGB controller for Gigabyte motherboards, GPUs and other lighting devices - a Windows 11 friendly replacement for GCC Dynamic Lighting.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="ModernWpfUI" Version="0.9.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+    <Resource Include="Assets\LumiRGB.ico" />
+    <Resource Include="Assets\logo.jpg" />
+  </ItemGroup>
+
+</Project>
